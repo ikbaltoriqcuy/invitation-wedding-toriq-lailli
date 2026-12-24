@@ -5,7 +5,7 @@ const path = require('path');
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '127.0.0.1';
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -34,9 +34,10 @@ const server = http.createServer((req, res) => {
   }
 
   const safePath = path.normalize(decodedPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  let filePath = path.join(ROOT, safePath === '/' ? 'index.html' : safePath);
+  const filePath = path.join(ROOT, safePath === '/' ? 'index.html' : safePath);
 
-  const isAssetRequest = ASSET_PREFIXES.some((prefix) => decodedPath.startsWith(prefix)) || decodedPath === '/favicon.ico';
+  const isAssetRequest =
+    ASSET_PREFIXES.some((prefix) => decodedPath.startsWith(prefix)) || decodedPath === '/favicon.ico';
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath).toLowerCase();

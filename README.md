@@ -15,7 +15,7 @@ Digital wedding invitation (*Walimatul ‘Ursy*) for **Ikbal Toriq & Laili Inaya
 ## Local Development
 
 ```bash
-node server.js
+node scripts/dev-server.js
 ```
 
 Open `http://127.0.0.1:8080/` or test a personalized guest link such as `http://127.0.0.1:8080/Budi-Santoso-dan-Keluarga`.
