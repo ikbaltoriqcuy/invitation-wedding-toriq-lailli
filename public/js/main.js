@@ -9,7 +9,7 @@ const CONFIG = {
   calendarDetails:
     'Akad Nikah: 07.00 WIB (Rumah Mempelai Wanita, Jl. Jenderal Gatot Subroto, Sebani, Gadingrejo, Kota Pasuruan) | Resepsi: 18:00 – Selesai WIB (Rumah Mempelai Laki-Laki, Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan)',
   // Lagu latar; tanpa file ini, browser memainkan melodi kotak musik lembut.
-  musicSrc: '/music/song.webm',
+  musicSrc: '/music/song.mp3',
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
