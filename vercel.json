@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "rewrites": [
     {
-      "source": "/((?!api/|css/|js/|images/|music/|favicon\\.ico).*)",
+      "source": "/((?!api/|css/|js/|images/|music/|favicon\\.ico|site\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ]

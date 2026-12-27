@@ -1,8 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#1B2E26" stroke="#C6A468" stroke-width="2.5"/>
-  <g transform="translate(32 32)">
-    <rect x="-15" y="-15" width="30" height="30" stroke="#DFC492" stroke-width="1.5" fill="none"/>
-    <rect x="-15" y="-15" width="30" height="30" transform="rotate(45)" stroke="#DFC492" stroke-width="1.5" fill="none"/>
-    <circle cx="0" cy="0" r="4" fill="#DFC492"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#294639"/>
+      <stop offset="60%" stop-color="#1B2E26"/>
+      <stop offset="100%" stop-color="#111F19"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5C0"/>
+      <stop offset="48%" stop-color="#D4B274"/>
+      <stop offset="100%" stop-color="#A68042"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9CB7A6"/>
+      <stop offset="100%" stop-color="#5A7A68"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep emerald medallion base -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+
+  <!-- Double champagne gold frame -->
+  <rect x="36" y="36" width="440" height="440" rx="94" stroke="url(#gold)" stroke-width="10"/>
+  <rect x="58" y="58" width="396" height="396" rx="76" stroke="url(#gold)" stroke-width="3" stroke-opacity="0.45"/>
+
+  <!-- Subtle 8-point Islamic star watermark behind monogram -->
+  <g transform="translate(256 256)" opacity="0.14">
+    <rect x="-120" y="-120" width="240" height="240" stroke="#DFC492" stroke-width="4" fill="none"/>
+    <rect x="-120" y="-120" width="240" height="240" transform="rotate(45)" stroke="#DFC492" stroke-width="4" fill="none"/>
   </g>
+
+  <!-- Top botanical leaf & gold star crest -->
+  <g transform="translate(256 106)">
+    <path d="M-24 2 C-42 -12, -66 -12, -78 -4 C-64 8, -42 10, -24 2Z" fill="url(#sage)"/>
+    <path d="M24 2 C42 -12, 66 -12, 78 -4 C64 8, 42 10, 24 2Z" fill="url(#sage)"/>
+    <rect x="-11" y="-11" width="22" height="22" stroke="url(#gold)" stroke-width="3.5" fill="#1B2E26"/>
+    <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" stroke="url(#gold)" stroke-width="3.5" fill="#1B2E26"/>
+    <circle cx="0" cy="0" r="4.5" fill="#F6E5C0"/>
+  </g>
+
+  <!-- Crisp T & L monogram -->
+  <text x="156" y="316" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="188" font-weight="700" fill="url(#gold)">T</text>
+  <text x="258" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="108" font-weight="400" fill="#F6E5C0">&amp;</text>
+  <text x="358" y="316" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="188" font-weight="700" fill="url(#gold)">L</text>
+
+  <!-- Bottom accent line & tiny diamond -->
+  <line x1="126" y1="396" x2="230" y2="396" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="282" y1="396" x2="386" y2="396" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+  <polygon points="256,386 266,396 256,406 246,396" fill="url(#gold)"/>
 </svg>
