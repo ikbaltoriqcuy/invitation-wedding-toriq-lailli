@@ -5,7 +5,7 @@ const path = require('path');
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '127.0.0.1';
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '../public');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
