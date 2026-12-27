@@ -40,21 +40,23 @@ const guest = (function () {
 if (guest) {
   const safeGuest = guest.slice(0, 60);
   const el = $('#guest-name');
-  el.textContent = safeGuest;
-  el.hidden = false;
+  if (el) {
+    el.textContent = safeGuest;
+    el.hidden = false;
+  }
   const nameInput = $('#wish-name');
   if (nameInput && !nameInput.value) {
     nameInput.value = safeGuest;
   }
 }
 
-// ----- Floating champagne & sage petals on cover -----
+// ----- Floating champagne & sage petals on cover visual -----
 (function petals() {
   if (reduceMotion) return;
   const layer = $('.petals');
   if (!layer) return;
   const colors = ['#EEDBB8', '#DFC492', '#F7EFE0', '#B5C7BA'];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 14; i++) {
     const size = 10 + Math.random() * 10;
     const petal = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     petal.setAttribute('class', 'petal');
@@ -69,11 +71,11 @@ if (guest) {
   }
 })();
 
-// ----- Scroll reveal & floating nav active state -----
+// ----- Scroll reveal & desktop/mobile nav active state -----
 (function revealAndNav() {
   const items = $$('.reveal');
-  const sections = $$('.section, .countdown-band, .footer');
-  const navLinks = $$('.floating-nav a[data-nav]');
+  const sections = $$('.section, .footer');
+  const navLinks = $$('[data-nav]');
   const trackedSections = ['couple', 'ayat', 'date', 'wishes', 'gift']
     .map((id) => document.getElementById(id))
     .filter((el) => el && !el.hidden);
@@ -91,7 +93,7 @@ if (guest) {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     sections.forEach((el) => sectionIo.observe(el));
 
@@ -104,7 +106,7 @@ if (guest) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
     items.forEach((el) => itemIo.observe(el));
   }
@@ -125,7 +127,7 @@ if (guest) {
           setActive(visible[0].target.id);
         }
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
     );
     trackedSections.forEach((sec) => navIo.observe(sec));
     setActive('couple');
@@ -156,17 +158,43 @@ if (guest) {
   setInterval(tick, 1000);
 })();
 
-// ----- Maps & Google Calendar links -----
-(function links() {
+// ----- Maps, Dual-Venue Map Switcher & Google Calendar links -----
+(function linksAndMap() {
   const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const embedUrl = (q) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=17&output=embed`;
+
   $$('.maps-link').forEach((a) => {
     a.href = mapsUrl(a.dataset.query || CONFIG.mapQuery);
   });
 
   const embed = $('#map-embed');
-  if (embed) {
-    embed.src = `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapQuery)}&z=17&output=embed`;
+  const mapTitle = $('#map-title');
+  const mapAddress = $('#map-address');
+  const mapOpenBtn = $('#map-open-btn');
+  const tabs = $$('.map-tab');
+
+  function selectVenue(query, title, address) {
+    if (embed) embed.src = embedUrl(query);
+    if (mapTitle && title) mapTitle.textContent = title;
+    if (mapAddress && address) mapAddress.textContent = address;
+    if (mapOpenBtn) {
+      mapOpenBtn.dataset.query = query;
+      mapOpenBtn.href = mapsUrl(query);
+    }
   }
+
+  selectVenue(CONFIG.mapQuery);
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      selectVenue(tab.dataset.mapQuery, tab.dataset.mapTitle, tab.dataset.mapAddress);
+    });
+  });
 
   const toGcal = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const params = new URLSearchParams({
@@ -269,7 +297,7 @@ const music = (function () {
   return { play: () => set(true) };
 })();
 
-// ----- Full-screen cover & curtain reveal -----
+// ----- Full-screen split cover & opening transition -----
 (function cover() {
   const root = document.documentElement;
   if (root.classList.contains('locked')) {
@@ -305,8 +333,8 @@ const music = (function () {
       root.classList.remove('locked');
       window.scrollTo({ top: couple.offsetTop, behavior: 'instant' });
       opening = false;
-      setTimeout(() => root.classList.remove('opening'), 1200);
-    }, 1550);
+      setTimeout(() => root.classList.remove('opening'), 1000);
+    }, 1450);
   });
 })();
 
@@ -322,7 +350,7 @@ const toast = (function () {
   };
 })();
 
-// ----- Copy gift number buttons -----
+// ----- Copy bank number buttons -----
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -351,20 +379,12 @@ $$('.copy-btn').forEach((btn) => {
   });
 });
 
-// ----- Wishes & RSVP (API with automatic localStorage fallback) -----
+// ----- Wishes & RSVP (automatically inactive while #wishes is hidden) -----
 (function wishes() {
   const section = $('#wishes');
   if (!section || section.hidden) return;
-  const STORAGE_KEY = 'laili_toriq_wishes_v1';
-  const SEED_WISHES = [
-    {
-      name: 'nia sekeluargaa',
-      attendance: 'Hadir',
-      message: 'huhuu masyaallahhh selamat leliii..akhirnyaaa rabi jugaaa\nlancar sampe hari H yaaa😘😘',
-      createdAt: '2026-12-23T10:56:01.987083+00:00',
-    },
-  ];
 
+  const STORAGE_KEY = 'toriq_laili_wishes_v1';
   const form = $('#wish-form');
   const list = $('#wish-list');
   const errorEl = $('#form-error');
@@ -374,58 +394,27 @@ $$('.copy-btn').forEach((btn) => {
   let items = [];
   let useLocalFallback = false;
 
-  function readLocal() {
+  const readLocal = () => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     } catch {
-      // ignore storage errors
+      return [];
     }
-    return [...SEED_WISHES];
-  }
-
-  function saveLocal(data) {
+  };
+  const saveLocal = (data) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
-      // ignore storage errors
+      // ignore
     }
-  }
+  };
 
-  function timeAgo(iso) {
-    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-    if (s < 60) return 'Baru saja';
-    const steps = [
-      [60, 'menit'],
-      [24, 'jam'],
-      [7, 'hari'],
-      [4.35, 'minggu'],
-      [12, 'bulan'],
-      [Infinity, 'tahun'],
-    ];
-    let v = s / 60;
-    for (const [size, unit] of steps) {
-      if (v < size) {
-        return `${Math.floor(v)} ${unit} yang lalu`;
-      }
-      v /= size;
-    }
-    return '';
-  }
-
-  function card(w, fresh) {
+  function card(w) {
     const el = document.createElement('article');
-    el.className = `wish${fresh ? ' fade-up' : ''}`;
-    el.innerHTML = `
-      <div class="wish-top">
-        <span class="avatar" aria-hidden="true"></span>
-        <span class="wish-who"><strong></strong><span></span></span>
-        <span class="badge"></span>
-      </div>
-      <p></p>`;
+    el.className = 'wish';
+    el.innerHTML = `<div class="wish-top"><span class="avatar"></span><span class="wish-who"><strong></strong></span><span class="badge"></span></div><p></p>`;
     $('.avatar', el).textContent = (w.name || '?').charAt(0).toUpperCase();
     $('.wish-who strong', el).textContent = w.name;
-    $('.wish-who span', el).textContent = timeAgo(w.createdAt);
     const b = $('.badge', el);
     b.textContent = w.attendance;
     b.classList.add(badge[w.attendance] || 'badge-maybe');
@@ -433,14 +422,8 @@ $$('.copy-btn').forEach((btn) => {
     return el;
   }
 
-  function render(freshFirst = false) {
-    list.replaceChildren(...items.map((w, i) => card(w, freshFirst && i === 0)));
-    if (!items.length) {
-      const empty = document.createElement('p');
-      empty.className = 'wish-empty';
-      empty.textContent = 'Jadilah yang pertama mengirimkan ucapan untuk kedua mempelai.';
-      list.appendChild(empty);
-    }
+  function render() {
+    list.replaceChildren(...items.map(card));
     const count = (a) => items.filter((w) => w.attendance === a).length;
     $('#wish-count').textContent = items.length;
     $('#wish-tally').textContent = `${count('Hadir')} hadir · ${count('Masih Ragu')} masih ragu · ${count('Tidak Hadir')} tidak hadir`;
@@ -450,8 +433,6 @@ $$('.copy-btn').forEach((btn) => {
     try {
       const res = await fetch('/api/wishes');
       if (!res.ok) throw new Error('API unavailable');
-      const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('application/json')) throw new Error('Non-JSON response');
       items = await res.json();
     } catch {
       useLocalFallback = true;
@@ -459,16 +440,6 @@ $$('.copy-btn').forEach((btn) => {
     }
     render();
   }
-
-  function showError(msg) {
-    errorEl.textContent = msg;
-    errorEl.hidden = !msg;
-  }
-
-  form.addEventListener('input', () => {
-    showError('');
-    successEl.hidden = true;
-  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -479,45 +450,31 @@ $$('.copy-btn').forEach((btn) => {
       message: String(data.get('message') || '').trim(),
     };
     if (!wish.name || !wish.message) {
-      showError('Mohon isi nama dan ucapan Anda.');
+      errorEl.textContent = 'Mohon isi nama dan ucapan Anda.';
+      errorEl.hidden = false;
       return;
     }
-
     submitBtn.disabled = true;
     try {
-      let savedWish;
       if (!useLocalFallback) {
-        try {
-          const res = await fetch('/api/wishes', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(wish),
-          });
-          const body = await res.json();
-          if (!res.ok) throw new Error(body.error || 'Terjadi kesalahan.');
-          savedWish = body;
-        } catch {
-          useLocalFallback = true;
-        }
-      }
-
-      if (useLocalFallback) {
-        savedWish = {
-          ...wish,
-          createdAt: new Date().toISOString(),
-        };
-        items.unshift(savedWish);
-        saveLocal(items);
+        const res = await fetch('/api/wishes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(wish),
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.error || 'Terjadi kesalahan.');
+        items.unshift(body);
       } else {
-        items.unshift(savedWish);
+        items.unshift({ ...wish, createdAt: new Date().toISOString() });
+        saveLocal(items);
       }
-
-      render(true);
+      render();
       form.reset();
       successEl.hidden = false;
-      toast('Terima kasih atas doa & ucapan Anda!');
     } catch (err) {
-      showError(err.message || 'Ucapan gagal dikirim. Silakan coba lagi.');
+      errorEl.textContent = err.message || 'Ucapan gagal dikirim.';
+      errorEl.hidden = false;
     } finally {
       submitBtn.disabled = false;
     }

@@ -26,37 +26,38 @@
 </head>
 <body>
 
-<!-- ============ COVER / HERO ============ -->
+<!-- ============ SPLIT EDITORIAL COVER / HERO ============ -->
 <header id="home" class="hero">
-  <div class="petals" aria-hidden="true"></div>
-  <img class="botanical tl float-slow" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
-  <img class="botanical br float-slow" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
-
-  <div class="hero-card">
-    <div class="hero-arch" aria-hidden="true">
-      <img class="hero-arch-star" src="/images/star-gold.svg" alt="">
+  <div class="hero-visual">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="petals" aria-hidden="true"></div>
+    <div class="hero-visual-frame" aria-hidden="true"></div>
+    <div class="hero-visual-caption fade-up d2">
+      <span class="hero-date-num serif">11 · 01 · 2027</span>
+      <span class="hero-location-tag">Pasuruan, Jawa Timur</span>
     </div>
+  </div>
 
-    <div class="hero-content">
-      <div class="monogram fade-up" aria-hidden="true">
-        <span>T</span>
-        <span class="monogram-amp">&amp;</span>
-        <span>L</span>
+  <div class="hero-panel">
+    <img class="botanical tr float-slow" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+    <img class="botanical bl float-slow" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+
+    <div class="hero-panel-inner">
+      <div class="crest fade-up" aria-hidden="true">
+        <img src="/images/star-gold.svg" alt="">
+        <span class="serif">T <em>&amp;</em> L</span>
       </div>
+
       <p class="hero-eyebrow fade-up d1">Walimatul ‘Ursy</p>
-      <h1 class="hero-names script fade-up d2">Toriq<span>&amp;</span>Laili</h1>
+      <h1 class="hero-names script fade-up d2">Toriq <span>&amp;</span> Laili</h1>
 
-      <div class="hero-divider fade-up d3" aria-hidden="true">
+      <div class="hero-date-bar fade-up d3">
         <span></span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/>
-        </svg>
+        <p>Senin · 11 Januari 2027</p>
         <span></span>
       </div>
 
-      <p class="hero-date fade-up d3">Senin · 11 Januari 2027</p>
-
-      <div class="hero-guest-box fade-up d4">
+      <div class="guest-envelope fade-up d4">
         <p class="hero-guest">Kepada Yth. <strong>Bapak/Ibu/Saudara/i</strong>, dengan hormat kami mengundang Anda</p>
         <p id="guest-name" class="hero-guest-name serif" hidden></p>
       </div>
@@ -72,12 +73,27 @@
   </div>
 </header>
 
+<!-- ============ STICKY EDITORIAL TOP BAR (DESKTOP) ============ -->
+<nav class="top-bar" aria-label="Navigasi utama">
+  <div class="top-bar-inner">
+    <a class="brand serif" href="#home">T <em>&amp;</em> L</a>
+    <div class="top-links">
+      <a href="#couple" data-nav="couple">Mempelai</a>
+      <a href="#ayat" data-nav="ayat">Ayat Suci</a>
+      <a href="#date" data-nav="date">Acara &amp; Peta</a>
+      <a href="#wishes" data-nav="wishes" hidden>Ucapan</a>
+      <a href="#gift" data-nav="gift">Kirim Hadiah</a>
+    </div>
+    <span class="top-date">11 Jan 2027</span>
+  </div>
+</nav>
+
 <main>
 
-<!-- ============ BRIDE & GROOM ============ -->
+<!-- ============ BRIDE & GROOM — ASYMMETRIC EDITORIAL SPREADS ============ -->
 <section id="couple" class="section couple">
-  <img class="botanical tr" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
-  <img class="botanical bl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+  <img class="botanical tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+  <img class="botanical br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
 
   <div class="container">
     <div class="section-head reveal">
@@ -88,203 +104,241 @@
       <img class="divider-sprig" src="/images/botanical-sprig.svg" alt="" aria-hidden="true">
     </div>
 
-    <div class="couple-stage">
-      <article class="card profile reveal">
-        <div class="profile-arch">
-          <div class="profile-photo">
-            <img src="/images/groom.jpg" alt="Foto mempelai pria" width="220" height="275">
+    <div class="editorial-couple">
+      <!-- Groom Spread -->
+      <article class="spread spread-groom reveal">
+        <div class="spread-media">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+          <div class="portrait-arch">
+            <img src="/images/groom.jpg" alt="Foto mempelai pria" width="320" height="400">
           </div>
-          <img class="profile-leaf tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+          <img class="spread-leaf tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
         </div>
-        <p class="profile-role">Mempelai Pria</p>
-        <h3 class="profile-name script">Ikbal Toriq</h3>
-        <span class="gold-rule" aria-hidden="true"></span>
-        <p class="profile-parents">Putra dari<br><strong>Bapak Saiful Anwar &amp; Ibu Tri Agustin</strong></p>
+        <div class="spread-copy">
+          <p class="spread-index"><span>01</span> Mempelai Pria</p>
+          <h3 class="spread-name script">Ikbal Toriq</h3>
+          <span class="gold-line" aria-hidden="true"></span>
+          <p class="spread-parents">Putra dari<br><strong>Bapak Saiful Anwar &amp; Ibu Tri Agustin</strong></p>
+        </div>
       </article>
 
-      <div class="couple-ampersand reveal" aria-hidden="true">
-        <span class="serif">&amp;</span>
+      <!-- Horizontal Botanical Union Connector -->
+      <div class="union-divider reveal" aria-hidden="true">
+        <span></span>
+        <div class="union-medallion serif">&amp;</div>
+        <span></span>
       </div>
 
-      <article class="card profile reveal">
-        <div class="profile-arch">
-          <div class="profile-photo">
-            <img src="/images/bride.jpg" alt="Foto mempelai wanita" width="220" height="275">
-          </div>
-          <img class="profile-leaf br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+      <!-- Bride Spread (Mirrored) -->
+      <article class="spread spread-bride reveal">
+        <div class="spread-copy">
+          <p class="spread-index"><span>02</span> Mempelai Wanita</p>
+          <h3 class="spread-name script">Laili Inayah</h3>
+          <span class="gold-line" aria-hidden="true"></span>
+          <p class="spread-parents">Putri dari<br><strong>Bapak Muslich &amp; Ibu Munifah</strong></p>
         </div>
-        <p class="profile-role">Mempelai Wanita</p>
-        <h3 class="profile-name script">Laili Inayah</h3>
-        <span class="gold-rule" aria-hidden="true"></span>
-        <p class="profile-parents">Putri dari<br><strong>Bapak Muslich &amp; Ibu Munifah</strong></p>
+        <div class="spread-media">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+          <div class="portrait-arch">
+            <img src="/images/bride.jpg" alt="Foto mempelai wanita" width="320" height="400">
+          </div>
+          <img class="spread-leaf br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ QURAN VERSE ============ -->
-<section id="ayat" class="section verse">
+<!-- ============ QURAN VERSE — ILLUMINATED EMERALD BAND ============ -->
+<section id="ayat" class="section verse-band">
   <img class="botanical tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
   <img class="botanical br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
 
   <div class="container">
-    <figure class="verse-card reveal">
-      <img class="verse-star" src="/images/star-emerald.svg" alt="" aria-hidden="true">
-      <div class="section-head reveal">
-        <p class="arabic verse-arabic" lang="ar" dir="rtl">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
-        <span class="gold-rule" aria-hidden="true"></span>
-        <blockquote class="verse-translation serif">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</blockquote>
-        <figcaption class="eyebrow">QS. Ar-Rum: 21</figcaption>
+    <figure class="verse-manuscript reveal">
+      <div class="verse-ornament" aria-hidden="true">
+        <span></span>
+        <img src="/images/star-gold.svg" alt="">
+        <span></span>
       </div>
+      <p class="arabic verse-arabic" lang="ar" dir="rtl">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+      <blockquote class="verse-translation serif">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</blockquote>
+      <figcaption class="verse-ref">QS. Ar-Rum : 21</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ============ DATE, COUNTDOWN & LOCATION ============ -->
-<section id="date" class="event-section">
-  <div class="countdown-band">
-    <img class="botanical tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
-    <img class="botanical br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+<!-- ============ DATE, COUNTDOWN & SPLIT SCHEDULE + MAP ============ -->
+<section id="date" class="section event-section">
+  <div class="container">
 
-    <div class="countdown-inner reveal">
-      <p class="eyebrow eyebrow-light">Menghitung hari menuju hari bahagia kami</p>
-      <h2 class="countdown-title script">Simpan Tanggalnya</h2>
-      <p class="countdown-date serif">Senin, 11 Januari 2027</p>
+    <!-- Framed Velvet Countdown Feature -->
+    <div class="countdown-feature reveal">
+      <div class="countdown-inner">
+        <p class="eyebrow eyebrow-light">Menghitung hari menuju hari bahagia kami</p>
+        <h2 class="countdown-title script">Simpan Tanggalnya</h2>
+        <p class="countdown-date serif">Senin, 11 Januari 2027</p>
 
-      <div class="countdown" role="timer" aria-live="off" id="countdown">
-        <div class="countdown-box"><strong data-unit="days">0</strong><span>Hari</span></div>
-        <div class="countdown-box"><strong data-unit="hours">00</strong><span>Jam</span></div>
-        <div class="countdown-box"><strong data-unit="minutes">00</strong><span>Menit</span></div>
-        <div class="countdown-box"><strong data-unit="seconds">00</strong><span>Detik</span></div>
+        <div class="countdown-strip" role="timer" aria-live="off" id="countdown">
+          <div class="countdown-cell"><strong data-unit="days">0</strong><span>Hari</span></div>
+          <div class="countdown-cell"><strong data-unit="hours">00</strong><span>Jam</span></div>
+          <div class="countdown-cell"><strong data-unit="minutes">00</strong><span>Menit</span></div>
+          <div class="countdown-cell"><strong data-unit="seconds">00</strong><span>Detik</span></div>
+        </div>
+
+        <a class="btn btn-gold calendar-link" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/>
+          </svg>
+          <span>Tambahkan ke Kalender</span>
+        </a>
       </div>
-
-      <a class="btn btn-gold calendar-link" href="#" target="_blank" rel="noopener">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"/>
-          <path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/>
-        </svg>
-        <span>Tambahkan ke Kalender</span>
-      </a>
     </div>
-  </div>
 
-  <div class="event-wrap">
+    <!-- Schedule Header -->
     <div class="section-head reveal">
-      <p class="eyebrow">Tempat &amp; waktu</p>
+      <p class="eyebrow">Rangkaian acara</p>
       <h2 class="section-title script">Lokasi &amp; Waktu</h2>
       <img class="divider-sprig" src="/images/botanical-sprig.svg" alt="" aria-hidden="true">
     </div>
 
-    <div class="grid-2">
-      <article class="card event reveal">
-        <div class="event-head">
-          <span class="icon-medallion">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="9" cy="14" r="5.5"/>
-              <circle cx="15" cy="14" r="5.5"/>
+    <!-- Split Layout: Left Vertical Timeline + Right Sticky Interactive Map -->
+    <div class="schedule-split">
+      <div class="timeline">
+        <article class="timeline-card reveal">
+          <div class="timeline-marker" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="14" r="5"/>
+              <circle cx="15" cy="14" r="5"/>
               <path d="M10.5 5.5 12 3l1.5 2.5"/>
             </svg>
-          </span>
-          <div>
-            <p class="event-kicker">Ikatan Suci</p>
-            <h3 class="event-title serif">Akad Nikah</h3>
           </div>
-        </div>
-        <div class="event-details">
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-            <span>Senin, 11 Januari 2027</span>
-          </p>
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>07.00 WIB</span>
-          </p>
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            <span><strong>Rumah Mempelai Wanita</strong><br>Jl. Jenderal Gatot Subroto, Sebani, Gadingrejo, Kota Pasuruan, Jawa Timur</span>
-          </p>
-        </div>
-        <a class="btn btn-primary maps-link" href="#" data-query="-7.6519208,112.8864337" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span>Buka di Maps</span>
-        </a>
-      </article>
+          <div class="timeline-body">
+            <div class="timeline-top">
+              <div>
+                <p class="event-kicker">Ikatan Suci</p>
+                <h3 class="event-title serif">Akad Nikah</h3>
+              </div>
+              <span class="time-pill">07.00 WIB</span>
+            </div>
+            <div class="event-details">
+              <p>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                <span>Senin, 11 Januari 2027</span>
+              </p>
+              <p>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <span><strong>Rumah Mempelai Wanita</strong><br>Jl. Jenderal Gatot Subroto, Sebani, Gadingrejo, Kota Pasuruan, Jawa Timur</span>
+              </p>
+            </div>
+            <div class="timeline-actions">
+              <a class="btn btn-primary btn-sm maps-link" href="#" data-query="-7.6519208,112.8864337" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <span>Buka di Maps</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card event reveal">
-        <div class="event-head">
-          <span class="icon-medallion">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <article class="timeline-card reveal">
+          <div class="timeline-marker" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
             </svg>
-          </span>
-          <div>
-            <p class="event-kicker">Perayaan Pernikahan</p>
-            <h3 class="event-title serif">Resepsi</h3>
           </div>
-        </div>
-        <div class="event-details">
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-            <span>Senin, 11 Januari 2027</span>
-          </p>
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>18:00 – Selesai</span>
-          </p>
-          <p>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            <span><strong>Rumah Mempelai Laki-Laki</strong><br>Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan</span>
-          </p>
-        </div>
-        <a class="btn btn-primary maps-link" href="#" data-query="-7.6437061,112.8818423" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span>Buka di Maps</span>
-        </a>
-      </article>
-    </div>
-
-    <figure class="card map-card reveal">
-      <div class="map-frame">
-        <iframe id="map-embed" title="Peta lokasi acara pernikahan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="timeline-body">
+            <div class="timeline-top">
+              <div>
+                <p class="event-kicker">Perayaan Pernikahan</p>
+                <h3 class="event-title serif">Resepsi</h3>
+              </div>
+              <span class="time-pill">18:00 – Selesai</span>
+            </div>
+            <div class="event-details">
+              <p>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                <span>Senin, 11 Januari 2027</span>
+              </p>
+              <p>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <span><strong>Rumah Mempelai Laki-Laki</strong><br>Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan</span>
+              </p>
+            </div>
+            <div class="timeline-actions">
+              <a class="btn btn-primary btn-sm maps-link" href="#" data-query="-7.6437061,112.8818423" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <span>Buka di Maps</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
-      <figcaption>
-        <div class="map-caption-text">
-          <strong class="serif">Petunjuk arah · Resepsi</strong>
-          <span>Rumah Mempelai Laki-Laki — Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan</span>
+
+      <!-- Sticky Map Showcase with Venue Tabs -->
+      <figure class="map-panel reveal">
+        <div class="map-tabs" role="tablist" aria-label="Pilih lokasi peta">
+          <button
+            class="map-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-map-query="-7.6437061,112.8818423"
+            data-map-title="Petunjuk Arah · Resepsi"
+            data-map-address="Rumah Mempelai Laki-Laki — Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan">
+            Resepsi (Mempelai Pria)
+          </button>
+          <button
+            class="map-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-map-query="-7.6519208,112.8864337"
+            data-map-title="Petunjuk Arah · Akad Nikah"
+            data-map-address="Rumah Mempelai Wanita — Jl. Jenderal Gatot Subroto, Sebani, Gadingrejo, Kota Pasuruan, Jawa Timur">
+            Akad (Mempelai Wanita)
+          </button>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-primary maps-link" href="#" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            <span>Buka di Maps</span>
-          </a>
-          <a class="btn btn-outline calendar-link" href="#" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
-            <span>Tambahkan ke Kalender</span>
-          </a>
+
+        <div class="map-frame">
+          <iframe id="map-embed" title="Peta lokasi acara pernikahan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-      </figcaption>
-    </figure>
+
+        <figcaption class="map-footer">
+          <div class="map-caption-text">
+            <strong id="map-title" class="serif">Petunjuk Arah · Resepsi</strong>
+            <span id="map-address">Rumah Mempelai Laki-Laki — Jl. Gatot Subroto, Kel. Petahunan, Kec. Gadingrejo, Kota Pasuruan, RT.04 RW.02 Gg.2 Samping Bidan</span>
+          </div>
+          <div class="btn-row">
+            <a id="map-open-btn" class="btn btn-primary btn-sm maps-link" href="#" data-query="-7.6437061,112.8818423" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              <span>Buka di Maps</span>
+            </a>
+            <a class="btn btn-outline btn-sm calendar-link" href="#" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+              <span>Simpan Kalender</span>
+            </a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <!-- ============ WISHES & RSVP (hidden) ============ -->
 <section id="wishes" class="section wishes" hidden>
-  <img class="botanical tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
-
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Tinggalkan pesan untuk kami</p>
       <h2 class="section-title script">Kirim Ucapan &amp; Doa</h2>
       <p class="section-lead">Doa dan ucapan Anda sangat berarti bagi kami. Mohon konfirmasi juga apakah Anda dapat hadir di hari bahagia kami.</p>
-      <img class="divider-sprig" src="/images/botanical-sprig.svg" alt="" aria-hidden="true">
     </div>
 
-    <form id="wish-form" class="card wish-form reveal" novalidate>
+    <form id="wish-form" class="wish-form reveal" novalidate>
       <div class="field">
         <label for="wish-name">Nama Anda</label>
         <input id="wish-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="cth. Rina &amp; keluarga" required>
       </div>
-
       <fieldset class="field">
         <legend>Konfirmasi kehadiran</legend>
         <div class="radio-group">
@@ -293,19 +347,13 @@
           <label class="radio"><input type="radio" name="attendance" value="Masih Ragu"><span>Masih Ragu</span></label>
         </div>
       </fieldset>
-
       <div class="field">
         <label for="wish-msg">Ucapan &amp; doa</label>
         <textarea id="wish-msg" name="message" rows="4" maxlength="1000" placeholder="Tuliskan ucapan dan doa untuk kedua mempelai…" required></textarea>
       </div>
-
       <p id="form-error" class="form-error" role="alert" hidden></p>
       <p id="form-success" class="form-success" role="status" hidden>Terima kasih! Ucapan Anda telah ditambahkan di bawah.</p>
-
-      <button class="btn btn-primary btn-lg" type="submit">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>
-        <span>Kirim Ucapan</span>
-      </button>
+      <button class="btn btn-primary btn-lg" type="submit"><span>Kirim Ucapan</span></button>
     </form>
 
     <div class="wish-wall reveal">
@@ -318,36 +366,45 @@
   </div>
 </section>
 
-<!-- ============ WEDDING GIFT ============ -->
+<!-- ============ WEDDING GIFT — EDITORIAL HORIZONTAL SPLIT ============ -->
 <section id="gift" class="section gift">
-  <img class="botanical br" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+  <img class="botanical bl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
 
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Dengan cinta</p>
-      <h2 class="section-title script">Kirim Hadiah</h2>
-      <p class="section-lead">Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Namun, apabila Anda ingin memberikan tanda kasih, dapat melalui informasi di bawah ini.</p>
-      <img class="divider-sprig" src="/images/botanical-sprig.svg" alt="" aria-hidden="true">
-    </div>
+    <div class="gift-split">
+      <div class="gift-copy reveal">
+        <p class="eyebrow">Dengan cinta</p>
+        <h2 class="section-title script">Kirim Hadiah</h2>
+        <p class="section-lead">Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Namun, apabila Anda ingin memberikan tanda kasih, dapat melalui rekening di samping ini.</p>
+        <img class="divider-sprig left" src="/images/botanical-sprig.svg" alt="" aria-hidden="true">
+      </div>
 
-    <div class="gift-stage">
       <article class="bank-card reveal">
         <div class="bank-card-shine" aria-hidden="true"></div>
         <img class="botanical tr" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
+
         <div class="bank-top">
-          <p class="bank-name serif">BCA</p>
+          <div>
+            <p class="bank-kicker">Transfer Bank</p>
+            <p class="bank-name serif">BCA</p>
+          </div>
           <span class="bank-chip" aria-hidden="true">
             <img src="/images/star-gold.svg" alt="">
           </span>
         </div>
-        <div class="bank-field">
-          <span>Ikbal Toriq</span>
-          <strong class="bank-number">0891854039</strong>
+
+        <div class="bank-number-wrap">
+          <strong class="bank-number">0891 8540 39</strong>
+          <span class="bank-holder">a.n. Ikbal Toriq</span>
         </div>
-        <button class="btn btn-gold copy-btn" type="button" data-copy="0891854039" data-label="Salin Nomor Rekening" data-done="Tersalin!">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-          <span>Salin Nomor Rekening</span>
-        </button>
+
+        <div class="bank-bottom">
+          <button class="btn btn-gold copy-btn" type="button" data-copy="0891854039" data-label="Salin Nomor Rekening" data-done="Tersalin!">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            <span>Salin Nomor Rekening</span>
+          </button>
+          <span class="bank-monogram serif" aria-hidden="true">T &amp; L</span>
+        </div>
       </article>
     </div>
   </div>
@@ -355,7 +412,7 @@
 
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- ============ ARCHITECTURAL EMERALD FOOTER ============ -->
 <footer class="footer">
   <img class="botanical tl" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
   <img class="botanical tr" src="/images/botanical-corner.svg" alt="" aria-hidden="true">
@@ -365,6 +422,7 @@
     <p class="footer-thanks serif">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih.</p>
     <p class="arabic footer-salam" lang="ar" dir="rtl">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
     <p class="salam serif">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+    <span class="gold-line center" aria-hidden="true"></span>
     <p class="eyebrow eyebrow-light">Kami yang berbahagia</p>
     <p class="footer-names script">Toriq &amp; Laili</p>
     <p class="hashtag">#ToriqLaili2027</p>
@@ -372,7 +430,7 @@
   </div>
 </footer>
 
-<!-- ============ FLOATING NAVIGATION & MUSIC ============ -->
+<!-- ============ MOBILE FLOATING DOCK & MUSIC TOGGLE ============ -->
 <nav class="floating-nav" aria-label="Navigasi bagian undangan">
   <a href="#couple" data-nav="couple" aria-label="Kedua Mempelai">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
